@@ -2,7 +2,8 @@ import Link from 'next/link';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.12),_transparent_15%),linear-gradient(120deg,#020617,#0f172a_55%,#111827)]">
+    <main className="relative min-h-screen overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.12),_transparent_15%),linear-gradient(120deg,#020617,#0f172a_55%,#111827)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.08),_transparent_18%)]" />
       <section className="relative mx-auto flex min-h-screen max-w-7xl items-center px-6 py-20 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
@@ -17,16 +18,10 @@ export default function Home() {
               Capture your journaling, organize your ideas, and unlock instant writing support with a premium AI notebook built for clarity and creativity.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-500 px-6 py-3 font-medium text-white transition hover:scale-[1.01]"
-              >
+              <Link href="/signup" className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-500 px-6 py-3 font-medium text-white transition hover:scale-[1.01]">
                 Start writing free
               </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-6 py-3 font-medium text-slate-100 transition hover:bg-white/10"
-              >
+              <Link href="/login" className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-6 py-3 font-medium text-slate-100 transition hover:bg-white/10">
                 Already a member?
               </Link>
             </div>

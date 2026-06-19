@@ -11,6 +11,20 @@ function getToken(request: Request) {
   return authHeader.replace("Bearer ", "");
 }
 
+function mapNote(note: any) {
+  return {
+    id: note._id.toString(),
+    title: note.title,
+    content: note.content,
+    sketch: note.sketch || "",
+    tags: note.tags,
+    notebook: note.notebook,
+    createdAt: note.createdAt.toISOString(),
+    updatedAt: note.updatedAt.toISOString(),
+    userId: note.userId.toString(),
+  };
+}
+
 export async function GET(request: Request) {
   const token = getToken(request);
   if (!token) {
@@ -25,18 +39,7 @@ export async function GET(request: Request) {
   await connectToDatabase();
   const notes = await NoteModel.find({ userId: payload.userId }).sort({ updatedAt: -1 });
 
-  return NextResponse.json(
-    notes.map((note) => ({
-      id: note._id.toString(),
-      title: note.title,
-      content: note.content,
-      tags: note.tags,
-      notebook: note.notebook,
-      createdAt: note.createdAt.toISOString(),
-      updatedAt: note.updatedAt.toISOString(),
-      userId: note.userId.toString(),
-    }))
-  );
+  return NextResponse.json(notes.map(mapNote));
 }
 
 export async function POST(request: Request) {
@@ -56,24 +59,13 @@ export async function POST(request: Request) {
   const note = await NoteModel.create({
     title: body.title || "Untitled note",
     content: body.content || "",
+    sketch: body.sketch || "",
     tags: body.tags || [],
     notebook: body.notebook || "Personal",
     userId: payload.userId,
   });
 
-  return NextResponse.json(
-    {
-      id: note._id.toString(),
-      title: note.title,
-      content: note.content,
-      tags: note.tags,
-      notebook: note.notebook,
-      createdAt: note.createdAt.toISOString(),
-      updatedAt: note.updatedAt.toISOString(),
-      userId: note.userId.toString(),
-    },
-    { status: 201 }
-  );
+  return NextResponse.json(mapNote(note), { status: 201 });
 }
 
 export async function PUT(request: Request) {
@@ -103,16 +95,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Note not found." }, { status: 404 });
   }
 
-  return NextResponse.json({
-    id: updated._id.toString(),
-    title: updated.title,
-    content: updated.content,
-    tags: updated.tags,
-    notebook: updated.notebook,
-    createdAt: updated.createdAt.toISOString(),
-    updatedAt: updated.updatedAt.toISOString(),
-    userId: updated.userId.toString(),
-  });
+  return NextResponse.json(mapNote(updated));
 }
 
 export async function DELETE(request: Request) {

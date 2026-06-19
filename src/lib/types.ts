@@ -9,6 +9,7 @@ export interface Note {
   id: string;
   title: string;
   content: string;
+  sketch?: string;
   tags: string[];
   notebook: string;
   createdAt: string;

@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
-  --foreground: #e2e8f0;
+  --background: #0b1120;
+  --foreground: #e5eefc;
+  --surface: rgba(9, 14, 27, 0.76);
+  --surface-border: rgba(148, 163, 184, 0.12);
+}
+
+:root[data-theme='light'] {
+  --background: #f7f7fb;
+  --foreground: #0f172a;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-border: rgba(15, 23, 42, 0.08);
 }
 
 @theme inline {
@@ -17,16 +26,40 @@
 }
 
 html {
-  background: #020617;
+  background: var(--background);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top, rgba(34, 211, 238, 0.08), transparent 18%),
-    linear-gradient(120deg, #020617, #0f172a 55%, #111827);
+    radial-gradient(circle at top, rgba(34, 211, 238, 0.12), transparent 18%),
+    linear-gradient(120deg, var(--background), #0f172a 55%, #111827);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: var(--font-inter), var(--font-geist-sans), sans-serif;
+  transition: background 0.3s ease;
+}
+
+html[data-theme='light'] body {
+  background:
+    radial-gradient(circle at top, rgba(14, 165, 233, 0.08), transparent 18%),
+    linear-gradient(120deg, #f8fafc, #eef2ff 55%, #f5f3ff);
+}
+
+html[dir='rtl'] body {
+  font-family: var(--font-cairo), var(--font-inter), sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
 }
 
