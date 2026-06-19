@@ -16,4 +16,3 @@ Copy `.env.example` to `.env.local` and set values for `JWT_SECRET` and `OPENAI_
 - `npm run dev`
 - `npm run build`
 - `npm run lint`
-
